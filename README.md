@@ -11,8 +11,6 @@ npm start
 
 起動後に `http://localhost:3000` を開き、「通知を有効化」を押してください。
 
-この環境では3000番ポートが使用中だったため、同梱の `.env` では `http://localhost:3001` で起動する設定にしています。
-
 ## 仕様
 
 - 監視対象: `https://www.bushikaku.net/` の最安値情報テーブル
@@ -63,57 +61,6 @@ DISCORD_MENTION=<@&ロールID>
 ```
 
 変更後はアプリを再起動してください。
-
-## Renderで公開する
-
-GitHub Pagesではサーバー常駐処理とプッシュ通知送信が動かせないため、このアプリはRenderのWeb Serviceとして公開します。
-
-### 1. GitHubに置く
-
-このフォルダをGitHubリポジトリにpushします。`.env` と `data/state.json` は公開しません。
-
-```bash
-git init
-git add .
-git commit -m "Add cheap bus alert app"
-git branch -M main
-git remote add origin https://github.com/YOUR_NAME/YOUR_REPO.git
-git push -u origin main
-```
-
-### 2. RenderでBlueprint作成
-
-1. Renderにログインします。
-2. Dashboardで「New」から「Blueprint」を選びます。
-3. GitHubリポジトリを接続します。
-4. `render.yaml` を使って作成します。
-
-この設定では、Web Serviceに1GBの永続ディスクを付け、通知登録や既知候補を `/var/data/state.json` に保存します。
-
-### 3. 公開URLを合わせる
-
-初回デプロイ後、Renderの公開URLを確認します。
-
-例:
-
-```text
-https://bushikaku-cheap-bus-alert.onrender.com
-```
-
-RenderのEnvironmentで `PUBLIC_BASE_URL` を実際のURLに変更してください。サービス名を変えた場合は、`render.yaml` 内の仮URLとは違うURLになります。
-
-変更後にManual Deployを実行します。
-
-### 4. 動作確認
-
-公開URLを開きます。
-
-1. 「通知を有効化」を押します。
-2. ブラウザの通知許可を承認します。
-3. 「現在の候補で通知テスト」を押します。
-4. 通知が出たら公開運用の準備完了です。
-
-Renderの無料枠やスリープするプランだと常時監視に向きません。15分間隔で確実に動かすなら、有料のWeb Serviceと永続ディスクを使ってください。
 
 ## 注意
 
